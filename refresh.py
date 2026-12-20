@@ -1,42 +1,59 @@
 """Render profile statistics using GitHub CLI and Python 3.11+."""
 import json
+import re
 import subprocess
 from collections import Counter
 from datetime import date, timedelta
 from html import escape
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.request import Request, urlopen
 
 CARDS = Path(__file__).parent / "cards"
 INK, CREAM, LIME, PINK = "#13121b", "#faf7ed", "#cdfb65", "#ff81b1"
-QUERY = """
-query($cursor: String) {
-  user(login: "Mi-Yomi") {
-    contributionsCollection {
-      contributionCalendar { weeks { contributionDays { date contributionCount } } }
-    }
-    repositories(privacy: PUBLIC, ownerAffiliations: OWNER, first: 100, after: $cursor) {
-      nodes { name isFork primaryLanguage { name } }
-      pageInfo { hasNextPage endCursor }
-    }
-  }
-}
-"""
+
+
+class Calendar(HTMLParser):
+    """Match the signed-out profile. GraphQL can put different totals on individual dates."""
+
+    def __init__(self):
+        super().__init__()
+        self.dates = {}
+        self.days = {}
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "td" and "data-date" in attrs:
+            self.dates[attrs["id"]] = date.fromisoformat(attrs["data-date"])
+        if tag == "tool-tip":
+            self.current = self.dates.get(attrs.get("for"))
+
+    def handle_data(self, data):
+        if self.current:
+            match = re.match(r"(No|[\d,]+) contributions? on ", data.strip())
+            if match:
+                count = match[1]
+                self.days[self.current] = 0 if count == "No" else int(count.replace(",", ""))
+
+    def handle_endtag(self, tag):
+        if tag == "tool-tip":
+            self.current = None
 
 
 def public_stats():
-    repos, cursor = [], []
-    while True:
-        result = subprocess.check_output(["gh", "api", "graphql", "-f", "query=" + QUERY, *cursor])
-        user = json.loads(result)["data"]["user"]
-        page = user["repositories"]
-        repos.extend(page["nodes"])
-        if not page["pageInfo"]["hasNextPage"]:
-            break
-        cursor = ["-f", "cursor=" + page["pageInfo"]["endCursor"]]
-    weeks = user["contributionsCollection"]["contributionCalendar"]["weeks"]
-    days = {date.fromisoformat(day["date"]): day["contributionCount"]
-            for week in weeks for day in week["contributionDays"]}
-    return days, repos
+    request = Request("https://github.com/users/Mi-Yomi/contributions",
+                      headers={"Accept-Language": "en-US", "User-Agent": "Mi-Yomi-profile"})
+    calendar = Calendar()
+    with urlopen(request, timeout=25) as response:
+        calendar.feed(response.read().decode("utf-8"))
+    calendar.close()
+    if not calendar.days or len(calendar.dates) != len(calendar.days):
+        raise ValueError("Incomplete public contribution calendar")
+    pages = subprocess.check_output(["gh", "api", "--paginate", "--slurp",
+                                     "users/Mi-Yomi/repos?type=owner&per_page=100"])
+    repos = [repo for page in json.loads(pages) for repo in page if not repo["private"]]
+    return calendar.days, repos
 
 
 def text(x, y, s, size, color=INK, *, mono=False, align="start", fit=0):
@@ -144,8 +161,8 @@ def activity(days, repos):
 
 
 def languages(repos):
-    counts = Counter(r["primaryLanguage"]["name"] for r in repos
-                     if not r["isFork"] and r["name"] != "Mi-Yomi" and r["primaryLanguage"])
+    counts = Counter(r["language"] for r in repos
+                     if not r["fork"] and r["name"] != "Mi-Yomi" and r["language"])
     total = counts.total()
     rows = sorted(counts.items(), key=lambda row: (-row[1], row[0]))
     if len(rows) > 6:

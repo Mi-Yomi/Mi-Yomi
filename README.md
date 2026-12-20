@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://github.com/Mi-Yomi?tab=repositories"><img src="cards/cover.svg" width="100%" alt="Son'te (サンテ) · @Mi-Yomi. Software engineer. I build games and tools for campus life."></a>
-<a href="https://github.com/Mi-Yomi#year-list-container"><img src="cards/activity.svg" width="50%" alt="My contributions by month over the past 365 days and public repository count"></a><a href="https://github.com/Mi-Yomi#year-list-container"><img src="cards/days.svg" width="50%" alt="My longest contribution streak, active days and activity by weekday"></a>
+<a href="https://github.com/Mi-Yomi#js-contribution-activity-description"><img src="cards/activity.svg" width="50%" alt="My contributions by month over the past 365 days and public repository count"></a><a href="https://github.com/Mi-Yomi#js-contribution-activity-description"><img src="cards/days.svg" width="50%" alt="My longest contribution streak, active days and activity by weekday"></a>
 <a href="https://github.com/Mi-Yomi?tab=repositories&amp;type=source"><img src="cards/languages.svg" width="100%" alt="Primary languages across my public repositories, excluding forks and this profile"></a>
 <img src="cards/projects.svg" width="100%" alt="Selected projects">
 <a href="https://mi-yomi.github.io/pixel-mmorpg/"><img src="cards/pixel.svg" width="50%" alt="Play Pixel MMORPG, a browser RPG with villagers, slimes and quests"></a><a href="https://mi-yomi.github.io/"><img src="cards/cinema.svg" width="50%" alt="Open HADES Cinema, a catalog of movies, anime and manga"></a>
