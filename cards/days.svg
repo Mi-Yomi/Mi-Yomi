@@ -393,7 +393,7 @@
 <rect x="198.0" y="344.0" width="48.0" height="75.0" rx="5" fill="#13121b" opacity="1"/>
 <rect x="252.0" y="400.8" width="48.0" height="18.2" rx="5" fill="#13121b" opacity="0.36"/>
 <rect x="306.0" y="407.2" width="48.0" height="11.8" rx="5" fill="#13121b" opacity="0.36"/>
-<rect x="360.0" y="396.5" width="48.0" height="22.5" rx="5" fill="#13121b" opacity="0.36"/>
+<rect x="360.0" y="395.4" width="48.0" height="23.6" rx="5" fill="#13121b" opacity="0.36"/>
 </g>
 <text x="60.0" y="441" text-anchor="middle" fill="#13121b" font-family="Consolas,monospace" font-weight="700" font-size="15" letter-spacing="0.6">Mon</text>
 <text x="114.0" y="441" text-anchor="middle" fill="#13121b" font-family="Consolas,monospace" font-weight="700" font-size="15" letter-spacing="0.6">Tue</text>
