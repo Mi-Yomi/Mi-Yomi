@@ -209,8 +209,8 @@
 <circle cx="224.6" cy="298.3" r="2.8" fill="#13121b" opacity="0.14"/>
 <circle cx="224.6" cy="305.4" r="2.8" fill="#13121b" opacity="0.14"/>
 <circle cx="224.6" cy="312.5" r="2.8" fill="#13121b" opacity="0.14"/>
-<circle cx="224.6" cy="319.6" r="2.8" fill="#13121b" opacity="0.14"/>
-<circle cx="231.7" cy="277.0" r="2.8" fill="#13121b" opacity="0.54"/>
+<circle cx="224.6" cy="319.6" r="2.8" fill="#13121b" opacity="0.54"/>
+<circle cx="231.7" cy="277.0" r="2.8" fill="#13121b" opacity="0.14"/>
 <circle cx="231.7" cy="284.1" r="2.8" fill="#13121b" opacity="0.14"/>
 <circle cx="231.7" cy="291.2" r="2.8" fill="#13121b" opacity="0.14"/>
 <circle cx="231.7" cy="298.3" r="2.8" fill="#13121b" opacity="0.14"/>
@@ -392,7 +392,7 @@
 <rect x="144.0" y="404.0" width="48.0" height="15.0" rx="5" fill="#13121b" opacity="0.36"/>
 <rect x="198.0" y="344.0" width="48.0" height="75.0" rx="5" fill="#13121b" opacity="1"/>
 <rect x="252.0" y="400.8" width="48.0" height="18.2" rx="5" fill="#13121b" opacity="0.36"/>
-<rect x="306.0" y="408.3" width="48.0" height="10.7" rx="5" fill="#13121b" opacity="0.36"/>
+<rect x="306.0" y="407.2" width="48.0" height="11.8" rx="5" fill="#13121b" opacity="0.36"/>
 <rect x="360.0" y="397.6" width="48.0" height="21.4" rx="5" fill="#13121b" opacity="0.36"/>
 </g>
 <text x="60.0" y="441" text-anchor="middle" fill="#13121b" font-family="Consolas,monospace" font-weight="700" font-size="15" letter-spacing="0.6">Mon</text>
